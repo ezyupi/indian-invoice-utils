@@ -1,0 +1,9 @@
+{
+  "name": "indian-invoice-utils",
+  "version": "1.0.0",
+  "description": "Small dependency-free helpers for Indian invoices",
+  "main": "index.js",
+  "scripts": { "test": "node --test" },
+  "homepage": "https://ezyupi.com/invoice-generator",
+  "license": "MIT"
+}
