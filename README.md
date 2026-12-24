@@ -37,6 +37,22 @@ u.amountInWords(125450.5);
 // 'Rupees One Lakh Twenty Five Thousand Four Hundred Fifty and Fifty Paise Only'
 ```
 
+## Ruby version
+
+[lib/indian_invoice_utils.rb](lib/indian_invoice_utils.rb) does the same jobs in Ruby. Amounts are whole paise, so nothing is lost to rounding.
+
+```ruby
+require_relative 'lib/indian_invoice_utils'
+
+IndianInvoiceUtils.remove_gst(99_900, 18)
+# => { taxable: 84661, cgst: 7620, sgst: 7619, igst: 0, total: 99900 }
+
+IndianInvoiceUtils.in_words(12_545_050)
+# => "Rupees One Lakh Twenty Five Thousand Four Hundred Fifty and Fifty Paise Only"
+```
+
+Run its tests with `ruby test_ruby.rb`. The JavaScript guide is at [docs.page/ezyupi/indian-invoice-utils](https://docs.page/ezyupi/indian-invoice-utils).
+
 ## What it does not do
 
 - `isGstin` and `isIfsc` catch typing mistakes. They cannot tell you that a number is registered or a branch exists. Look a GSTIN up on the GST portal before you rely on it.
