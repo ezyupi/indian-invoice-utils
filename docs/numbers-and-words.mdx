@@ -1,0 +1,52 @@
+---
+title: Numbers, words and checks
+description: Invoice numbers that restart in April, amounts in words, GSTIN and IFSC checks.
+---
+
+## Invoice numbers
+
+The financial year runs from April to March, so the series restarts on 1 April, not on 1 January.
+
+```js
+u.nextInvoiceNumber('INV/2026-27/0315', { date: new Date(2027, 3, 1) });
+// 'INV/2027-28/0001'
+```
+
+GST allows at most 16 characters in an invoice number. A long prefix is refused, so you find out before you print:
+
+```js
+u.nextInvoiceNumber(null, { prefix: 'MUMBAI' });
+// RangeError: "MUMBAI/2026-27/0001" is longer than the 16 characters GST allows
+```
+
+Store the last number in your database and take the next one inside a transaction. Two people saving at the same second should never get the same number.
+
+## Amounts in words
+
+```js
+u.amountInWords(125450.5);
+// 'Rupees One Lakh Twenty Five Thousand Four Hundred Fifty and Fifty Paise Only'
+
+u.amountInWords(0.75);
+// 'Seventy Five Paise Only'
+```
+
+You can compare any figure with the [amount in words tool on ezyupi](https://ezyupi.com/amount-in-words).
+
+## GSTIN
+
+```js
+u.isGstin('27AAPFU0939F1ZV'); // true
+u.isGstin('27AAPFU0939F1ZW'); // false, the last character is a check digit
+```
+
+The check catches typing mistakes. It cannot tell you that the number is registered or active.
+
+## IFSC
+
+```js
+u.isIfsc('SBIN0001234'); // true
+u.isIfsc('SBIN1001234'); // false, the fifth character is always a zero
+```
+
+This only checks the shape. A code can pass and still belong to no branch.

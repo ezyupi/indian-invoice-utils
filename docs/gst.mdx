@@ -1,0 +1,35 @@
+---
+title: GST without lost paise
+description: Add or remove GST so that the parts always add back to the total.
+---
+
+`gst(amount, rate, options)` works in whole paise inside, then hands back rupees. That is why the taxable value and the tax always add up to the total.
+
+## Add GST to a price
+
+```js
+u.gst(999, 18);
+// { taxable: 999, tax: 179.82, total: 1178.82, cgst: 89.91, sgst: 89.91 }
+```
+
+## Find the GST inside a price
+
+```js
+u.gst(999, 18, { inclusive: true });
+// { taxable: 846.61, tax: 152.39, total: 999, cgst: 76.2, sgst: 76.19 }
+```
+
+Look at the last two numbers. The tax is 15,239 paise, which is odd, so it cannot be cut into two equal halves. The function gives the extra paisa to CGST and keeps the total at exactly 999. If you round both halves on their own instead, they add up to 152.40 and the bill is a paisa out.
+
+## Sales to another state
+
+```js
+u.gst(500, 5, { interState: true });
+// { taxable: 500, tax: 25, total: 525, igst: 25 }
+```
+
+## Several lines on one bill
+
+Decide once whether you round on each line or on the bill total, and stay with it. The two methods can differ by a few paise on a long bill, and both are easy to defend if you are consistent.
+
+To check a single figure by hand, compare it with the [GST calculator on ezyupi](https://ezyupi.com/gst-calculator).
