@@ -1,0 +1,23 @@
+{
+  "name": "indian-invoice-utils",
+  "description": "JavaScript helpers for Indian invoices: GST splits, GSTIN and IFSC checks, April to March invoice numbers and amounts in words.",
+  "sidebar": [
+    {
+      "group": "Guide",
+      "pages": [
+        {
+          "title": "Start here",
+          "href": "/"
+        },
+        {
+          "title": "GST without lost paise",
+          "href": "/gst"
+        },
+        {
+          "title": "Numbers, words and checks",
+          "href": "/numbers-and-words"
+        }
+      ]
+    }
+  ]
+}
