@@ -1,0 +1,35 @@
+---
+title: indian-invoice-utils
+description: JavaScript helpers for Indian invoices, with no dependencies.
+---
+
+Billing code for India keeps hitting the same few problems: tax that is a paisa out, invoice numbers that must restart in April, amounts written in lakh and crore. This library is one small file that handles them. It works in Node 18 and later, and in the browser through any bundler.
+
+## Install
+
+There is no package to install. Copy [index.js](https://github.com/ezyupi/indian-invoice-utils/blob/main/index.js) into your project, then:
+
+```js
+const u = require('./index.js');
+
+u.gst(1000, 18);
+// { taxable: 1000, tax: 180, total: 1180, cgst: 90, sgst: 90 }
+```
+
+## What each function is for
+
+| You need to | Use |
+| --- | --- |
+| Add GST, or find the tax inside a price | [gst](/gst) |
+| Check a GSTIN before you print it | [isGstin](/numbers-and-words) |
+| Check the shape of an IFSC code | [isIfsc](/numbers-and-words) |
+| Number invoices from April to March | [nextInvoiceNumber](/numbers-and-words) |
+| Write the total in words | [amountInWords](/numbers-and-words) |
+
+## What it will not do
+
+It makes no network calls. It can tell you that a GSTIN is well formed, but not that it is registered or active; check that on the GST portal. It does not choose a GST rate for you either.
+
+## Try it without code
+
+If you only need one invoice, the free [invoice generator on ezyupi](https://ezyupi.com/invoice-generator) does the same jobs in the browser. ezyupi wrote this library, with AI help.
